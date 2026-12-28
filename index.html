@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JomUndi: costume voting for events, download</title>
+<meta name="description" content="Download JomUndi for Mac, Windows or Linux. Guests build a paper character on their phone, vote with one QR code, and watch the race to the podium on the big screen.">
+<meta name="theme-color" content="#2a190b">
+<link rel="icon" href="ikon.png" type="image/png">
+<link rel="preload" href="cinzel-cut.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cinzel Cut";src:url(cinzel-cut.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{
+  --paper:#f3e2bb;--ink:#2a190b;--wood:#2a190b;--plank:#6b4226;--cream:#f6e7c4;--gold:#d9a640;--red:#8c2a1f;--soft:#5a3c22;
+  --edge:clamp(1rem,5vw,4.5rem);
+  --side:max(var(--edge),calc((100% - 72rem)/2)); /* header, body and footer share one left edge */
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:1.0625rem/1.55 system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+h1,h2,h3,.brand,.get{font-family:"Cinzel Cut",Georgia,serif;font-weight:800;letter-spacing:.01em}
+a{color:var(--red);text-underline-offset:.18em}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+code.cmd{display:block;width:max-content;max-width:100%;overflow-x:auto;white-space:nowrap;margin-top:.35rem;font-size:.85em;padding:.35em .55em}
+code{font:.95em ui-monospace,Menlo,Consolas,monospace;background:#e6cf9e;color:var(--ink);padding:.1em .35em;overflow-wrap:anywhere}
+
+/* The head of the page is the stage: dark wood, then the characters standing on a plank. */
+header{background:var(--wood);color:var(--cream);padding:1.25rem var(--side) 0;display:grid;gap:.9rem;overflow:hidden}
+header a{color:var(--gold)}
+.brand{display:flex;align-items:center;gap:.6rem;font-size:1.15rem;color:var(--cream)}
+.brand img{width:2.6rem;height:2.6rem;border-radius:.6rem}
+h1{font-size:clamp(1.85rem,5.4vw,4.2rem);line-height:1.08;max-width:20ch;text-wrap:balance;color:var(--cream)}
+.lead{max-width:44ch;color:var(--cream)}
+picture{display:block}
+.line{display:block;width:min(100%,72rem);height:auto;margin:1rem auto 0;
+  /* the plank they stand on */
+  background:linear-gradient(transparent 86%,var(--plank) 86% 96%,#3d2412 96%)}
+
+main{padding:0 var(--edge)}
+section{padding:clamp(2.25rem,6vw,4.5rem) 0;display:grid;gap:1rem;max-width:72rem;margin:0 auto}
+section+section{border-top:2px solid #c9a96f}
+h2{font-size:clamp(1.55rem,3.6vw,2.5rem);line-height:1.1}
+section>p{max-width:46ch}
+
+/* Three systems, one row each: name, what it fits, the button, then what happens the first time. */
+.get-list{list-style:none;padding:0;display:grid;gap:0}
+.get-list li{display:grid;gap:.35rem .9rem;padding:1.25rem 0;border-top:1px solid #c9a96f}
+.get-list li:first-child{border-top:0}
+h3{font-size:1.4rem;line-height:1.1}
+.fits{color:var(--soft)}
+.get{display:inline-grid;justify-self:start;min-height:3rem;align-content:center;padding:.55rem 1.1rem;border-radius:.4rem;
+  background:var(--gold);color:var(--ink);text-decoration:none;font-size:1.05rem;line-height:1.2;box-shadow:0 .25rem 0 var(--plank)}
+.get small{font:500 .8rem/1.3 system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
+.get:active{transform:translateY(.2rem);box-shadow:0 .05rem 0 var(--plank)}
+.get:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.first{max-width:52ch;font-size:.95rem;color:var(--soft)}
+.version{font-size:.95rem;color:var(--soft)}
+
+.steps{display:grid;gap:1rem;padding-left:1.4rem;max-width:52ch}
+.steps li::marker{font:800 1.1rem "Cinzel Cut",Georgia,serif;color:var(--red)}
+.steps b{display:block}
+figure{display:grid;gap:.5rem}
+figure img{display:block;width:100%;height:auto;border:4px solid var(--plank);border-radius:.4rem}
+figcaption{font-size:.9rem;color:var(--soft)}
+.need ul{display:grid;gap:.5rem;padding-left:1.2rem;max-width:52ch}
+
+footer{background:var(--wood);color:var(--cream);padding:1.5rem var(--side);font-size:.9rem}
+footer a{color:var(--gold)}
+
+@media (min-width:48rem){
+  .get-list li{grid-template-columns:8.5rem 1fr auto;align-items:center;column-gap:1.5rem}
+  .get-list h3{grid-row:1/3}
+  .get{grid-column:3;grid-row:1/3}
+  .first{grid-column:2/4}
+  .get-list li{grid-template-areas:none}
+}
+@media (min-width:64rem){
+  .run{grid-template-columns:minmax(18rem,26rem) 1fr;column-gap:3rem;align-items:start}
+  .run h2{grid-column:1/3}
+  .get{min-width:17rem}
+  .get-list li{grid-template-columns:11rem 1fr auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<p class="brand"><img src="ikon.png" alt="" width="96" height="96">JomUndi</p>
+<h1>Your guests dress a paper character. The big screen races them to the podium.</h1>
+<p class="lead">JomUndi runs on one PC at your event. Contestants scan a QR code and build their character on their phone, then everyone votes with that same QR code.</p>
+<picture><source media="(max-width: 40rem)" srcset="barisan-kecil.webp" width="900" height="389"><img class="line" src="barisan.webp" alt="Seven paper characters from JomUndi standing in a row: a Viking, a girl in kebaya, a samurai, a boy in a poncho and sombrero, a girl in kimono, a knight and an Egyptian." width="1600" height="378"></picture>
+</header>
+<main>
+<section id="download" aria-labelledby="h-download">
+<h2 id="h-download">Download for the host PC</h2>
+<p>Only the person running the event needs this. Guests download nothing here: they scan the QR code on the big screen.</p>
+<ol class="get-list">
+<li><h3>Mac</h3><p class="fits">macOS 11 or newer, Apple Silicon and Intel</p><a class="get" href="https://github.com/MoonWIRaja/jomundi-web/releases/latest/download/JomUndi-mac.dmg">Download for Mac<small>JomUndi-mac.dmg · 61 MB</small></a><p class="first">Drag JomUndi into Applications. The first time, macOS may stop it: open System Settings, Privacy &amp; Security, and press <b>Open Anyway</b>.</p></li>
+<li><h3>Windows</h3><p class="fits">Windows 10 and 11, 64&#8209;bit</p><a class="get" href="https://github.com/MoonWIRaja/jomundi-web/releases/latest/download/JomUndi-windows-setup.exe">Download for Windows<small>JomUndi-windows-setup.exe</small></a><p class="first">Run the setup. If Windows shows a blue SmartScreen box, press <b>More info</b>, then <b>Run anyway</b>.</p></li>
+<li><h3>Linux</h3><p class="fits">Ubuntu and Debian, 64&#8209;bit</p><a class="get" href="https://github.com/MoonWIRaja/jomundi-web/releases/latest/download/JomUndi-linux.deb">Download for Linux<small>JomUndi-linux.deb</small></a><p class="first">In a terminal, in the folder you saved it to: <code class="cmd">sudo apt install ./JomUndi-linux.deb</code></p></li>
+</ol>
+<p class="version">Version v0.2.0. <a href="https://github.com/MoonWIRaja/jomundi-web/releases">All versions</a></p>
+</section>
+<section class="run" aria-labelledby="h-run">
+<h2 id="h-run">How an event runs</h2>
+<ol class="steps">
+<li><b>Open JomUndi on the PC that shows the big screen.</b> The first time, it helps you set up a free permanent address with Cloudflare. You do this once; after that the QR code never changes.</li>
+<li><b>Start a contest.</b> Give it a title, up to 8 categories such as Best Costume, how many winners to show, and the time voting ends.</li>
+<li><b>Contestants scan the QR code.</b> They add JomUndi to their phone, enter a name and dress a paper character in costumes from 17 places, from a Malay baju to a Viking.</li>
+<li><b>Press Next. Everyone votes with the same QR code.</b> The characters race on the big screen as votes come in. When time is up, the winners stand on the podium.</li>
+</ol>
+<figure><img src="podium.webp" alt="The JomUndi big screen at the end of voting: winners on a podium numbered 1, 2 and 3 in a Malay village, with the vote count beside it." width="1600" height="900" loading="lazy">
+<figcaption>The big screen when voting ends. A real screen from JomUndi, with made-up names.</figcaption></figure>
+</section>
+<section class="need" aria-labelledby="h-need">
+<h2 id="h-need">What you need</h2>
+<ul>
+<li>A PC with internet, plugged into the big screen or projector.</li>
+<li>Guests need a phone with a camera and internet. They make no account.</li>
+<li>Results stay on your PC. After the event, one button deletes everything.</li>
+</ul>
+</section>
+</main>
+<footer><p>Every character on this page was drawn by JomUndi itself. Headings use Cinzel (SIL Open Font License, <a href="OFL-Cinzel.txt">licence</a>).</p></footer>
+</body>
+</html>
